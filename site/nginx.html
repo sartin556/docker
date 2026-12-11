@@ -1,27 +1,318 @@
 <!DOCTYPE html>
-<html>
+<html lang="ru">
 <head>
-<title>Welcome to nginx!</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Гайд по Террарии: прохождение до хардмода</title>
 <style>
-html { color-scheme: light dark; }
-body { width: 35em; margin: 0 auto;
-font-family: Tahoma, Verdana, Arial, sans-serif; }
+  :root {
+    --bg: #1a1626;
+    --bg2: #241f35;
+    --card: #2e2745;
+    --accent: #f0a831;
+    --accent2: #6ee7b7;
+    --text: #e8e4f0;
+    --muted: #a79fc0;
+    --border: #423a63;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Segoe UI', Arial, sans-serif;
+    line-height: 1.6;
+  }
+  header {
+    background: linear-gradient(160deg, #2b2145 0%, #1a1626 60%, #3a1d1d 100%);
+    padding: 60px 20px 40px;
+    text-align: center;
+    border-bottom: 3px solid var(--accent);
+  }
+  header h1 {
+    font-size: 2.4em;
+    color: var(--accent);
+    text-shadow: 0 3px 10px rgba(0,0,0,.6);
+    letter-spacing: 1px;
+  }
+  header p { color: var(--muted); margin-top: 10px; font-size: 1.1em; }
+  nav {
+    background: var(--bg2);
+    padding: 14px 10px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    border-bottom: 1px solid var(--border);
+  }
+  nav a {
+    color: var(--accent2);
+    text-decoration: none;
+    margin: 0 10px;
+    font-weight: 600;
+    font-size: .95em;
+  }
+  nav a:hover { color: var(--accent); }
+  main { max-width: 900px; margin: 0 auto; padding: 30px 20px 80px; }
+  section { margin-top: 55px; }
+  h2 {
+    color: var(--accent);
+    font-size: 1.7em;
+    border-left: 5px solid var(--accent);
+    padding-left: 14px;
+    margin-bottom: 20px;
+  }
+  h3 { color: var(--accent2); margin: 22px 0 10px; font-size: 1.2em; }
+  p { margin-bottom: 12px; }
+  ul, ol { margin: 10px 0 16px 24px; }
+  li { margin-bottom: 6px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 22px;
+    margin: 16px 0;
+    box-shadow: 0 4px 14px rgba(0,0,0,.35);
+  }
+  .card h3 { margin-top: 0; }
+  .tip {
+    background: #1e2b26;
+    border-left: 4px solid var(--accent2);
+    padding: 12px 16px;
+    border-radius: 0 8px 8px 0;
+    margin: 14px 0;
+  }
+  .warn {
+    background: #33221a;
+    border-left: 4px solid #e05c5c;
+    padding: 12px 16px;
+    border-radius: 0 8px 8px 0;
+    margin: 14px 0;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 18px 0;
+    font-size: .95em;
+  }
+  th {
+    background: #3a3158;
+    color: var(--accent);
+    padding: 10px 12px;
+    text-align: left;
+  }
+  td {
+    padding: 9px 12px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  tr:nth-child(even) td { background: #292243; }
+  .boss {
+    border: 1px solid #5a4a2a;
+    background: linear-gradient(135deg, #332b1c, #2e2745);
+  }
+  .boss h3 {
+    color: var(--accent);
+    font-size: 1.25em;
+  }
+  .hp { color: #e05c5c; font-weight: 600; }
+  footer {
+    text-align: center;
+    color: var(--muted);
+    padding: 30px;
+    border-top: 1px solid var(--border);
+    font-size: .9em;
+  }
+  code {
+    background: #1a1626;
+    border: 1px solid var(--border);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: .9em;
+    color: var(--accent2);
+  }
+  @media (max-width: 640px) {
+    header h1 { font-size: 1.7em; }
+    nav a { display: inline-block; margin: 4px 8px; }
+  }
 </style>
 </head>
 <body>
-<h1>Welcome to nginx!</h1>
-<p>If you see this page, nginx is successfully installed and working.
-Further configuration is required for the web server, reverse proxy, 
-API gateway, load balancer, content cache, or other features.</p>
 
-<p>For online documentation and support please refer to
-<a href="https://nginx.org/">nginx.org</a>.<br/>
-To engage with the community please visit
-<a href="https://community.nginx.org/">community.nginx.org</a>.<br/>
-For enterprise grade support, professional services, additional 
-security features and capabilities please refer to
-<a href="https://f5.com/nginx">f5.com/nginx</a>.</p>
+<header>
+  <h1>⛏️ Террария: путь до хардмода</h1>
+  <p>Полный гайд по прохождению первого акта — от первого удара топором до Стены Плоти</p>
+</header>
 
-<p><em>Thank you for using nginx.</em></p>
+<nav>
+  <a href="#start">Начало</a>
+  <a href="#base">Дом и база</a>
+  <a href="#ores">Руды и снаряжение</a>
+  <a href="#bosses">Боссы</a>
+  <a href="#dungeon">Данж</a>
+  <a href="#hell">Ад и WoF</a>
+</nav>
+
+<main>
+
+<section id="start">
+  <h2>1. Первые минуты мира</h2>
+  <div class="card">
+    <p>Сразу после спавна не бегите в пещеры — начните с поверхности:</p>
+    <ul>
+      <li><b>Рубите деревья</b> (100+ единиц дерева): это ваши первые верстак, стены, двери и факелы.</li>
+      <li><b>Найдите сундуки на поверхности</b> — там попадаются магниты для лута, факелы и полезные аксессуары.</li>
+      <li><b>Скрафтите мечи и инструменты</b> из дерева: деревянный меч — слабый, но лучше руки. Как только появятся камень и руды — обновляйте экипировку.</li>
+      <li><b>Разбейте первые сосуды в пещерах</b> — из них выпадают зелья, факелы и монеты.</li>
+    </ul>
+  </div>
+  <div class="tip">💡 Совет: зелье <b>Recall</b> (вспомнить) из начального сундука — телепорт на спавн. Держите его всегда в хотбаре, это спасает жизнь.</div>
+</section>
+
+<section id="base">
+  <h2>2. Дом и база</h2>
+  <div class="card">
+    <p><b>НПЦ заселяются только в валидные дома</b> — постройте каждому NPC отдельную комнату минимум 6×5 клеток внутри со стенами, дверью, источником света, столом и стулом.</p>
+    <h3>Приоритет заселения</h3>
+    <ol>
+      <li><b>Гид</b> — уже есть на старте.</li>
+      <li><b>Медсестра</b> — нужна для лечения (просыпается, когда у вас есть сердце-апгрейд в инвентаре).</li>
+      <li><b>Торговец</b> — за деньги: факелы, верёвки, лопаты.</li>
+      <li><b>Оружейник</b> — за деньги и с прогрессом боссов.</li>
+      <li><b>Алхимик</b> — зелья, после победы над Eye of Cthulhu или Wall of Flesh — обязательно.</li>
+    </ol>
+  </div>
+  <div class="tip">💡 Жизни: разбивайте <b>жизненные кристаллы</b> (Life Crystal) в пещерах — они дают +20 к максимальному HP. До хардмода соберите их до 400 HP.</div>
+</section>
+
+<section id="ores">
+  <h2>3. Руды и снаряжение</h2>
+  <div class="card">
+    <p>Прогресс до хардмода идёт по рудам. Копайте в порядке возрастания качества:</p>
+    <table>
+      <tr><th>Руда</th><th>Где искать</th><th>Что давать</th></tr>
+      <tr><td>Медь</td><td>Поверхность</td><td>Начальный сет инструментов</td></tr>
+      <tr><td>Железо</td><td>Поверхность и пещеры</td><td>Первое серьёзное оружие и броня</td></tr>
+      <tr><td>Серебро</td><td>Неглубокие пещеры</td><td>Броня и мечи среднего уровня</td></tr>
+      <tr><td>Золото</td><td>Глубокие пещеры</td><td>Лучший «пре-босс» сет</td></tr>
+      <tr><td>Адамантит/Титан (Gem)</td><td>Крайне редкие пещеры</td><td>Не из руд — из treasure bags и т.д.</td></tr>
+    </table>
+    <h3>Не забудьте</h3>
+    <ul>
+      <li><b>Верёвки</b> (Rope) — быстро спускаться и подниматься.</li>
+      <li><b>Платформы</b> — арены для боссов и вертикальные проходы.</li>
+      <li><b>Сундуки</b> — храните зелья, стрелы и деньги.</li>
+      <li><b>Зелья</b> — «Железная кожа», «Регенерация», «Сова» (свифт) — купите у Алхимика, когда он появится.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="bosses">
+  <h2>4. Порядок боссов до хардмода</h2>
+
+  <div class="card boss">
+    <h3>Слизень-король (King Slime)</h3>
+    <p class="hp">HP: 2000</p>
+    <p><b>Как вызвать:</b> слизнёвой фонарь (Slime Crown — из Gel и Golden Crown) или случайно на краю карты во время дождя Slime Rain.</p>
+    <p><b>Тактика:</b> прыгайте через него, держите дистанцию. Это самый простой босс — хорошая тренировка перед Eye of Cthulhu.</p>
+    <p><b>Лут:</b> Slime Staff, монеты, Slimy Saddle (садовое седло).</p>
+  </div>
+
+  <div class="card boss">
+    <h3>Глаз Ктулху (Eye of Cthulhu)</h3>
+    <p class="hp">HP: 1400</p>
+    <p><b>Как вызвать:</b> использовать Suspicious Looking Eye ночью (крафт из линзы × 3 + естественный шанс при HP ≥ 200 + 10 Defence) или появится сам, когда у вас ≥ 200 HP.</p>
+    <p><b>Арена:</b> ровная площадка 100+ клеток длиной с платформами на 2–3 уровнях.</p>
+    <p><b>Тактика:</b> в первой фазе он летает и делает «таран», во второй (ниже 50% HP) становится агрессивнее и быстрее. Уклоняйтесь через платформы, атакуйте луком или мечом.</p>
+  </div>
+
+  <div class="card boss">
+    <h3>Пожиратель Миров / Мозг Ктулху</h3>
+    <p class="hp">HP: 7650 (головы) / 1450 (Brain)</p>
+    <p><b>Как вызвать:</b> разрушить 3 тёмных орба (Shadow Orb) или алых сердца (Crimson Heart) в Коррапт/Кримсон молотком (или бомбами), либо использовать Worm Food / Bloody Spine.</p>
+    <p><b>Тактика:</b> Eater of Worlds — цепочка из сегментов, лучше всего бить огнём (Fire Arrow) или взрывчаткой. Brain of Cthulhu сначала «иллюзии», потом реальный мозг.</p>
+    <p><b>Лут:</b> Demonite/Crimtane руда и хлопья — из них куются следующие сеты брони и мощное оружие.</p>
+  </div>
+
+  <div class="card boss">
+    <h3>Королева Пчёл (Queen Bee)</h3>
+    <p class="hp">HP: 3400</p>
+    <p><b>Как вызвать:</b> разбить Larva в Улье (Jungle Hive) или использовать Abeemination в джунглях.</p>
+    <p><b>Тактика:</b> сражайтесь в просторной арене. Бой средний — она стреляет пчёлами и делает рывки.</p>
+    <p><b>Лут:</b> Bee Gun, Beenade, Honey Comb — полезны для дальнейшего прогресса.</p>
+  </div>
+
+  <div class="card boss">
+    <h3>Скелетрон (Skeletron)</h3>
+    <p class="hp">HP: 4400</p>
+    <p><b>Как вызвать:</b> поговорить с Стариком у Данжа ночью после победы над Eater/Brain и Eye of Cthulhu.</p>
+    <p><b>Тактика:</b> сначала отрубите обе руки (их 2×2200 HP), потом бейте череп. Уклоняйтесь от «круговых атак» черепа.</p>
+    <p><b>Лут:</b> Bone оружие, Skull — ценный трофей.</p>
+  </div>
+
+  <div class="card">
+    <h3>Порядок и зачем он нужен</h3>
+    <table>
+      <tr><th>#</th><th>Босс</th><th>Что открывает</th></tr>
+      <tr><td>1</td><td>King Slime</td><td>Практика, Slime Staff, седло</td></tr>
+      <tr><td>2</td><td>Eye of Cthulhu</td><td>Shield of Cthulhu (1.4), деньги</td></tr>
+      <tr><td>3</td><td>Eater/Brain</td><td>Руды для брони, доступ к Dungeon</td></tr>
+      <tr><td>4</td><td>Queen Bee</td><td>Мощное оружие, Hornet Staff</td></tr>
+      <tr><td>5</td><td>Skeletron</td><td>Вход в Dungeon и лут</td></tr>
+      <tr><td>6</td><td>Deerclops / Wall of Flesh</td><td>Финал пре-хардмода</td></tr>
+    </table>
+  </div>
+</section>
+
+<section id="dungeon">
+  <h2>5. Данж (Dungeon)</h2>
+  <div class="card">
+    <p>После победы над Скелетроном можно безопасно спускаться в Данж. Собирайте:</p>
+    <ul>
+      <li><b>Золотые ключи</b> — из врагов, открывают сундуки.</li>
+      <li><b>Мурло/боевые оружия</b> — Water Bolt, Muramasa (в Water Bolt локации), Cobalt Shield.</li>
+      <li><b>Обсидиановые скины</b> и счётчики погоды — оборудование для дальнейшей игры.</li>
+    </ul>
+    <div class="warn">⚠️ Не входите в Данж до победы над Скелетроном — Данж-стражник (Dungeon Guardian) убивает с одного удара (9999 урона).</div>
+  </div>
+</section>
+
+<section id="hell">
+  <h2>6. Ад и Стена Плоти (финал пре-хардмода)</h2>
+  <div class="card">
+    <p>Последний этап до хардмода — путешествие в <b>Ад</b> (Underworld) на дне карты.</p>
+    <h3>Что нужно</h3>
+    <ul>
+      <li><b>Броня с высокой защитой</b> — обычный сет может не спасти от урона в аду.</li>
+      <li><b>Lava Charm / Obsidian Skin potion</b> — чтобы не сгореть.</li>
+      <li><b>Обсидиановые сапоги (Obsidian Skull)</b> — для иммунитета к огню.</li>
+      <li><b>Живая плоть (Voodoo Doll) Гида</b> — из Demons в аду.</li>
+    </ul>
+    <h3>Финальный бой</h3>
+    <p>Бросьте Voodoo Doll Гида в лаву — появится <b>Стена Плоти (Wall of Flesh)</b>. Это огромная стена, ползущая в вашу сторону. Бейте её на выходе (или с платформ), уклоняйтесь отприсосок-«Голодов» (Hungry), которых она выпускает.</p>
+    <p><b>Победив Стену Плоти, вы активируете Хардмод</b> — мир преобразится, появятся новые руды (Кобальт, Палладий, Мифрил, Адамантит) и боссы, пойдут новые боссы: Близнецы, Уничтожитель, Скелетрон Прайм.</p>
+  </div>
+  <div class="warn">⚠️ После активации хардмода обратного пути нет — мир станет сложнее навсегда. Убедитесь, что готовы: 400+ HP, хорошая броня и оружие, запас зелий.</div>
+</section>
+
+<section>
+  <h2>7. Общие советы</h2>
+  <div class="card">
+    <ul>
+      <li><b>Стройте арены</b> для всех боссов — ровная земля + платформы на разных уровнях.</li>
+      <li><b>Торгуйте</b> — деньги пригодятся для покупки зелий и инструментов.</li>
+      <li><b>Исследуйте Небесные острова</b> (Floating Islands) — там лежат полезные аксессуары: Lucky Horseshoe, Starfury и другие.</li>
+      <li><b>Не игнорируйте зелья</b> — Ironskin, Regeneration, Swiftness + Gravitation — для боссов это разница между жизнью и смертью.</li>
+      <li><b>Проверяйте свой крафт</b> — используйте Guide (Гид) в игре, чтобы узнать рецепты.</li>
+      <li><b>Следите за Болотом (Jungle)</b> — там живут Piné, Queen Bee и растут необходимые травы (Moonglow, Deathweed).</li>
+      <li><b>Собирайте Heart Crystal и Fruit</b> — 400 HP и 100 Mana до хардмода — база.</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  Гайд по Terraria (пре-хардмод) · Актуально для версии 1.4.x · Удачной охоты, Террарианец!
+</footer>
+
+</main>
 </body>
 </html>
